@@ -2227,6 +2227,10 @@ AACENC_ERROR aacEncoder_SetParam(const HANDLE_AACENCODER hAacEncoder,
       }
       break;
     case AACENC_BANDWIDTH:
+      if (value > 20000) {
+        err = AACENC_INVALID_CONFIG;
+        break;
+      }
       if (settings->userBandwidth != value) {
         settings->userBandwidth = value;
         hAacEncoder->InitFlags |= AACENC_INIT_CONFIG;
