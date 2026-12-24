@@ -2391,8 +2391,10 @@ void FDKaacEnc_bitresCalcBitFac(const INT bitresBits, const INT maxBitresBits,
       fillLevel_fix, bresParam->clipSpendLow, bresParam->clipSpendHigh,
       bresParam->minBitSpend, bresParam->maxBitSpend, bitspend_slope);
 
-  slope = schur_div((pex - adjThrChan->peMin),
-                    (adjThrChan->peMax - adjThrChan->peMin), 31);
+  slope = (adjThrChan->peMax > adjThrChan->peMin)
+              ? schur_div((pex - adjThrChan->peMin),
+                          (adjThrChan->peMax - adjThrChan->peMin), 31)
+              : (FIXP_DBL)0;
 
   /* scale down by 1 bit because the result of the following addition can be
    * bigger than 1 (though smaller than 2) */
